@@ -49,7 +49,7 @@ nav .hire{background:var(--blue);color:#fff}
 .tick span:nth-child(even){color:var(--blue)}
 @keyframes t{to{transform:translateX(-50%)}}
 
-.reel{background:var(--k);display:grid;grid-template-columns:repeat(6,1fr)}
+.reel{background:var(--k);display:grid;grid-template-columns:repeat(5,1fr)}
 .reel a{text-decoration:none}
 .reel video{width:100%;aspect-ratio:9/16;object-fit:cover}
 .reel a:hover{background:var(--blue)}
@@ -79,8 +79,10 @@ nav .hire{background:var(--blue);color:#fff}
 .lane{display:flex;overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none;-webkit-user-select:none}
 .lane::-webkit-scrollbar{display:none}
 .lane.drag,.lane.drag .tile{cursor:grabbing}
-.lane .tile{flex:0 0 25%;cursor:inherit}
+.lane .tile{flex:0 0 25%;margin-right:-1px;cursor:inherit}
 .grid:not(.lane) .dup{display:none}
+.land .tile{aspect-ratio:16/9}
+.land .lane .tile{flex-basis:34%}
 
 .grade{background:var(--blue);color:#fff;}
 .grade .row:nth-child(2){color:var(--lime)}
@@ -115,8 +117,8 @@ footer{display:flex;justify-content:space-between;gap:20px;padding:18px var(--pa
 dialog{border:0;padding:0;background:none;color:#fff;max-width:none;max-height:none;width:100%;height:100%}
 dialog[open]{display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr);justify-items:center;gap:8px;padding:10px}
 dialog::backdrop{background:#0d0a08f5}
-dialog iframe{height:100%;aspect-ratio:9/16;max-width:100%;border:0;background:#000}
-dialog.wide iframe{aspect-ratio:16/9;height:auto;width:min(100%,1200px,135vh);align-self:center}
+dialog video{height:100%;aspect-ratio:9/16;max-width:100%;border:0;background:#000}
+dialog.wide video{aspect-ratio:16/9;height:auto;width:min(100%,1200px,135vh);align-self:center}
 dialog .ctl{display:flex;gap:16px;align-items:center;justify-content:space-between;width:min(100%,560px);font-weight:800;text-transform:uppercase}
 dialog button{min-height:46px;padding:0 18px;background:var(--lime);color:var(--k);font-weight:900;text-transform:uppercase}
 dialog button:hover{background:#fff}
@@ -133,9 +135,10 @@ dialog button:hover{background:#fff}
  .hero .b{grid-row:3}
  .hero .me-img{top:20%;height:78%}
  .strip{grid-row:4}
- .reel{grid-template-columns:repeat(3,1fr)}
+ .reel{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:36%;overflow-x:auto;scrollbar-width:none}
  .grid,.grade .grid{grid-template-columns:repeat(2,1fr)}
  .lane .tile{flex-basis:56%}
+ .land .lane .tile{flex-basis:86%}
  .head .row{--h:25vw}
  .about{grid-template-columns:minmax(0,1fr)}
  .srv li{grid-template-columns:minmax(0,1fr)}
@@ -163,7 +166,7 @@ dialog button:hover{background:#fff}
 <section class="reel" id="reel" aria-label="Clips from each client"></section>
 
 <section id="work">
-  <div class="head"><h2 class="st" aria-label="Selected work"><span class="row" data-t="SELECTED"></span><span class="row" data-t="WORK"></span></h2><p>Six clients, all vertical. Tap any frame to play the full video.</p></div>
+  <div class="head"><h2 class="st" aria-label="Selected work"><span class="row" data-t="SELECTED"></span><span class="row" data-t="WORK"></span></h2><p>Ten clients, mostly vertical. Tap any frame to play the full video.</p></div>
   <div id="clients"></div>
 </section>
 
@@ -192,7 +195,7 @@ dialog button:hover{background:#fff}
 
 <dialog id="player" aria-label="Video player">
   <div class="ctl"><span id="ptitle"></span><button id="pclose">Close</button></div>
-  <iframe id="pframe" title="Video" allow="autoplay; fullscreen" allowfullscreen></iframe>
+  <video id="pframe" controls playsinline preload="auto"></video>
   <div class="ctl"><button id="pprev">Previous</button><button id="pnext">Next</button></div>
 </dialog>
 
@@ -203,14 +206,18 @@ dialog button:hover{background:#fff}
 // Urutan "pick" menentukan video mana yang tampil lebih dulu.
 const CLIENTS = [
   {id:"longtime", name:"Longtime", type:"Restaurant", text:"Chef-led reels, dishes up close and the people behind the kitchen.", pick:[16,1,18,14]},
+  {id:"pepe", name:"Studio Pepe", type:"Restaurant", text:"Italian plates, the open kitchen and the people behind them, from quick cuts to longer stories.", pick:[6,4,11,9]},
   {id:"ettore", name:"Ettore Gelato", type:"Gelato", text:"Texture-first product reels in the shop's own warm reds.", pick:[8,13,7,12]},
   {id:"nalu", name:"Nalu Gelato", type:"Gelato", text:"Playful product reels with bold type and quick cuts.", pick:[5,3,1,2]},
   {id:"talk", name:"Nalu interviews", type:"Talking head", text:"Guests, gelato and a scoop for a microphone.", pick:[4,5,3,6]},
+  {id:"pondi", name:"Pondi", type:"Brewery and kitchen", text:"Street interviews and teasers with bold type and a filmic grade.", pick:[3,2,4,1]},
   {id:"bih", name:"Bali International Hospital", type:"Healthcare", text:"Doctors explaining symptoms and treatment, captioned for sound-off viewing.", pick:[3,11,2,12]},
+  {id:"zen", name:"ZenCleanz", type:"Wellness", text:"Captioned talking heads, paced with nature and product cutaways.", pick:[3,1,5,7]},
+  {id:"hero", name:"Hero Travel", type:"Travel gear", text:"Short landscape product videos for wallets, locks and packing cubes.", pick:[1,2,6,5], wide:true},
   {id:"api", name:"Api Pacific", type:"Brand video", text:"Lifestyle scenes shot around Bali.", pick:[4,1,2,3]},
   {id:"eyerizz", name:"Eyerizz", type:"Eyewear campaign", text:"A campaign film that opens at Bali's airport.", pick:[1]},
 ];
-const REEL = ["longtime","ettore","nalu","bih","api","eyerizz"];
+const REEL = ["longtime","pepe","ettore","pondi","nalu","hero","bih","zen","api","eyerizz"];
 const LOGO = {api:"api-white"};
 const TICK = ["Reels","Interviews","Campaigns","Color grading"];
 const $ = id => document.getElementById(id);
@@ -227,15 +234,15 @@ $("reel").innerHTML = REEL.map(c => {
 }).join("");
 
 $("clients").innerHTML = CLIENTS.map(c => {
-  const all = VIDEOS[c.id].map((_,i) => i+1);
+  const all = Array.from({length: VIDEOS[c.id]}, (_,i) => i+1);
   order[c.id] = [...c.pick, ...all.filter(n => !c.pick.includes(n))];
   names[c.id] = c.name;
   const rest = all.length - c.pick.length;
   const tiles = order[c.id].map((n,i) => tile(c.id, n, `${c.name} video ${i+1}`)).join("");
-  return `<article class="client" id="c-${c.id}"><div class="bar"><h3>${c.name}</h3><p><b>${c.type}</b>${c.text}</p></div><div class="grid${rest?" lane":""}">${tiles}${rest?tiles.replaceAll(`class="tile"`,`class="tile dup" tabindex="-1" aria-hidden="true"`):""}${all.length===1?`<div class="fill"><svg class="loop" viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${document.querySelector(".about .loop").innerHTML}</svg></div>`:""}</div>${rest?`<button class="more" aria-expanded="false" data-more="${c.id}">Show more</button>`:""}</article>`;
+  return `<article class="client${c.wide?" land":""}" id="c-${c.id}"><div class="bar"><h3>${c.name}</h3><p><b>${c.type}</b>${c.text}</p></div><div class="grid${rest?" lane":""}">${tiles}${rest?tiles.replaceAll(`class="tile"`,`class="tile dup" tabindex="-1" aria-hidden="true"`):""}${all.length===1?`<div class="fill"><svg class="loop" viewBox="0 0 640 340" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${document.querySelector(".about .loop").innerHTML}</svg></div>`:""}</div>${rest?`<button class="more" aria-expanded="false" data-more="${c.id}">Show more</button>`:""}</article>`;
 }).join("");
 
-order.grade = VIDEOS.grade.map((_,i) => i+1);
+order.grade = Array.from({length: VIDEOS.grade}, (_,i) => i+1);
 $("grade").innerHTML = order.grade.map(n => tile("grade",n,`color grading clip ${n}`)).join("");
 
 document.querySelectorAll("[data-name]").forEach(e => { e.textContent = CONFIG.name; });
@@ -349,10 +356,13 @@ if (!still) {
 const dlg = $("player"); let cur = {c:"",i:0};
 const show = () => {
   const list = order[cur.c], n = list[cur.i];
-  $("pframe").src = `https://drive.google.com/file/d/${VIDEOS[cur.c][n-1]}/preview`;
+  const v = $("pframe"), file = `${cur.c}-${pad(n)}`;
+  v.poster = `assets/thumbs/${file}.jpg`;
+  v.src = `assets/videos/${file}.mp4`;
+  v.play().catch(() => {});
   $("ptitle").textContent = names[cur.c];
 
-  dlg.classList.toggle("wide", cur.c === "grade");
+  dlg.classList.toggle("wide", cur.c === "grade" || CLIENTS.some(c => c.id === cur.c && c.wide));
 };
 const step = d => { const l = order[cur.c].length; cur.i = (cur.i+d+l)%l; show(); };
 document.addEventListener("click", e => {
@@ -368,8 +378,8 @@ document.addEventListener("click", e => {
 $("pclose").onclick = () => dlg.close();
 $("pprev").onclick = () => step(-1);
 $("pnext").onclick = () => step(1);
-dlg.addEventListener("close", () => { $("pframe").src = "about:blank"; });
-dlg.addEventListener("keydown", e => { if (e.key==="ArrowRight") step(1); if (e.key==="ArrowLeft") step(-1); });
+dlg.addEventListener("close", () => { if (dlg.open) return; const v = $("pframe"); v.pause(); v.removeAttribute("src"); v.load(); });
+dlg.addEventListener("keydown", e => { if (e.target === $("pframe")) return; if (e.key==="ArrowRight") step(1); if (e.key==="ArrowLeft") step(-1); });
 }
 </script>
 </body>
