@@ -1,0 +1,7 @@
+{
+  "folders": [{ "name": "Kevin Yoga Portfolio", "path": "." }],
+  "settings": {
+    "editor.wordWrap": "on",
+    "files.exclude": { ".claude": true }
+  }
+}
