@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://raw.githubusercontent.com; connect-src 'self' https://api.github.com; frame-src 'self'; base-uri 'none'; form-action 'none'">
+<title>Dashboard website</title>
+<link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+<main id="login" hidden>
+  <form id="loginform">
+    <h1>Dashboard website</h1>
+    <p>Masuk pakai kunci akses dari GitHub. Cukup dibuat sekali.</p>
+    <ol>
+      <li><a id="mklink" target="_blank" rel="noopener">Buka halaman pembuat kunci</a> dan login ke GitHub.</li>
+      <li>Di <b>Repository access</b>, pilih <b>Only select repositories</b>, lalu pilih <b id="reponame"></b>.</li>
+      <li>Di <b>Permissions</b>, pastikan <b>Contents</b> tertulis <b>Read and write</b>.</li>
+      <li>Tekan <b>Generate token</b>, salin kuncinya, lalu tempel di bawah.</li>
+    </ol>
+    <label class="f"><span>Kunci akses</span><input id="token" type="password" autocomplete="off" spellcheck="false" required placeholder="github_pat_…"></label>
+    <label class="check"><input id="remember" type="checkbox" checked> Ingat di perangkat ini. Matikan kalau ini HP atau PC orang lain.</label>
+    <button class="btn main" id="loginbtn">Masuk</button>
+    <p class="err" id="loginerr" role="alert"></p>
+    <p class="hint">Jangan kirim kunci ini ke siapa pun. Siapa saja yang memegangnya bisa mengubah website.</p>
+  </form>
+</main>
+
+<div id="app" hidden>
+  <header>
+    <nav id="tabs" aria-label="Bagian dashboard"></nav>
+    <button class="link" id="logout">Keluar</button>
+  </header>
+  <main id="panel"></main>
+  <aside id="preview" aria-label="Preview website">
+    <div class="pvbar">
+      <button data-size="hp" aria-pressed="true">HP</button>
+      <button data-size="pc" aria-pressed="false">Laptop</button>
+      <button id="pvclose">Tutup</button>
+    </div>
+    <div id="stage"><iframe id="frame" title="Preview website"></iframe></div>
+  </aside>
+  <footer>
+    <p id="status" role="status"></p>
+    <button class="btn" id="discard">Batalkan perubahan</button>
+    <button class="btn" id="pvopen">Preview</button>
+    <button class="btn main" id="publish">Upload ke website</button>
+  </footer>
+</div>
+
+<dialog id="ask"><p id="asktext"></p><div class="row"><button class="btn" id="askno">Batal</button><button class="btn main" id="askyes"></button></div></dialog>
+<input type="file" id="file" hidden>
+<script src="admin.js"></script>
+</body>
+</html>
