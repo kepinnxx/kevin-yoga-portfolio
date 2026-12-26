@@ -46,6 +46,8 @@ async function gh(path, opt = {}) {
 }
 const b64ToText = b => new TextDecoder().decode(Uint8Array.from(atob(b.replace(/\s/g, "")), c => c.charCodeAt(0)));
 const parseContent = t => JSON.parse(t.replace(/^\s*window\.CONTENT\s*=\s*/, "").replace(/;\s*$/, ""));
+// Versi lama belum punya bagian ini
+const fill = o => { o.grading.desk = {on: false, title: "Grade it yourself", sub: "The left side is flat footage. Use the controls to match the finished grade on the right.", videos: [], ...o.grading.desk}; return o; };
 const makeContent = o => `window.CONTENT = ${JSON.stringify(o, null, 1)};\n`;
 const readData = blob => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(f.result); f.onerror = () => no(new Error("File tidak bisa dibaca.")); f.readAsDataURL(blob); });
 
@@ -60,7 +62,7 @@ function setFiles(h) { files = new Map(h.list.filter(f => f.type === "blob").map
 async function load() {
   const h = await head(); setFiles(h);
   baseSha = h.list.find(f => f.path === "content.js").sha;
-  const online = parseContent(b64ToText((await gh(`/git/blobs/${baseSha}`)).content));
+  const online = fill(parseContent(b64ToText((await gh(`/git/blobs/${baseSha}`)).content)));
   base = JSON.stringify(online);
   const d = store.get("draft");
   if (d && d.sha === baseSha) { C = d.C; images = d.images || {}; trash = d.trash || []; }
@@ -185,7 +187,9 @@ const VIEW = {
       ${field("Sub headline", "work.sub", {area: 1})}</section>
     <section class="sec"><h2>Color grading</h2>
       <div class="two">${field("Headline baris 1", "grading.line1", {attr: 'maxlength="16"'})}${field("Headline baris 2", "grading.line2", {attr: 'maxlength="16"'})}</div>
-      ${field("Sub headline", "grading.sub", {area: 1})}</section>
+      ${field("Sub headline", "grading.sub", {area: 1})}
+      <label class="check"><input type="checkbox" data-k="desk" ${C.grading.desk.on ? "checked" : ""}> Tampilkan meja color grading yang bisa dimainkan pengunjung</label>
+      ${field("Judul meja grading", "grading.desk.title", {attr: 'maxlength="30"'})}${field("Petunjuk meja grading", "grading.desk.sub", {area: 1})}</section>
     <section class="sec"><h2>Tentang kamu</h2>
       ${field("Kalimat besar hitam", "about.slow")}${field("Kalimat besar biru", "about.fast")}${field("Bio", "about.bio", {area: 1})}</section>
     <section class="sec"><h2>Layanan</h2><p class="hint">Judulnya juga dipakai di tulisan berjalan.</p>
@@ -316,7 +320,7 @@ const ACT = {
   restore: async d => {
     if (dirty() && !await ask("Perubahan yang belum diupload akan diganti dengan versi ini. Lanjut?", "Pakai versi ini")) return;
     try {
-      const f = await gh(`/contents/content.js?ref=${d.sha}`), o = parseContent(b64ToText(f.content)), has = v => files.has(`assets/videos/${v}.mp4`);
+      const f = await gh(`/contents/content.js?ref=${d.sha}`), o = fill(parseContent(b64ToText(f.content))), has = v => files.has(`assets/videos/${v}.mp4`);
       o.clients.forEach(c => { c.videos = c.videos.filter(has); }); o.grading.videos = o.grading.videos.filter(has);
       C = o; images = {}; trash = []; changed(); status("Versi lama sudah dimuat. Cek preview, lalu tekan Upload.");
     } catch (e) { tell(e.message); }
@@ -335,6 +339,7 @@ $("panel").addEventListener("input", e => {
 });
 $("panel").addEventListener("change", e => {
   const t = e.target, d = t.dataset;
+  if (d.k === "desk") { C.grading.desk.on = t.checked; changed(false); }
   if (d.k === "wide") { C.clients[+d.i].wide = t.checked; changed(false); }
   if (d.k === "reel") { const id = C.clients[+d.i].id; C.reel = C.reel.filter(x => x !== id); if (t.checked) C.reel.push(id); changed(false); }
   if (d.use && t.value) { listOf(t.value).push(d.use); changed(); }

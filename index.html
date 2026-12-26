@@ -91,6 +91,55 @@ nav .hire{background:var(--blue);color:#fff}
 .grade .grid{grid-template-columns:repeat(3,1fr)}
 .grade .tile{aspect-ratio:16/9}
 
+.desk{background:var(--blue);color:#fff}
+.desk .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding:clamp(48px,6vw,96px) var(--pad) clamp(24px,2.6vw,40px)}
+.desk h3{font:400 clamp(34px,6.2vw,108px)/.9 "Gasoek One",Impact,"Arial Black",sans-serif;text-transform:uppercase;color:var(--lime)}
+.desk .top p{max-width:44em;margin-top:18px;font-size:clamp(17px,1.4vw,21px);line-height:1.4;font-weight:600}
+.desk .top .fine{margin-top:8px;font-size:15px;font-weight:400}
+.desk .clips{display:grid;grid-template-columns:repeat(4,clamp(76px,8vw,128px));gap:8px}
+.desk .clips button{aspect-ratio:4/3;border-radius:4px;overflow:hidden;transition:translate .25s cubic-bezier(.8,0,.1,1)}
+.desk .clips button:hover{translate:0 -4px}
+.desk .clips [aria-pressed=true]{box-shadow:0 0 0 4px var(--lime)}
+.desk .clips img{width:100%;height:100%;object-fit:cover}
+
+.desk .stage{--cut:50%;position:relative;height:clamp(320px,calc(100svh - 56px - 272px),56.25vw);overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--k)}
+.desk .stage video,.desk .view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
+.desk .ready .view{opacity:1}
+.desk .split{position:absolute;inset:0 auto 0 var(--cut);width:4px;margin-left:-2px;background:var(--lime);pointer-events:none}
+.desk .split::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;translate:-50% -50%;border-radius:4px;background:var(--lime) linear-gradient(90deg,transparent 18px,var(--k) 18px 22px,transparent 22px 30px,var(--k) 30px 34px,transparent 34px)}
+.desk .split input{position:absolute;inset:0;opacity:0;width:100%;margin:0}
+.desk .split:has(:focus-visible)::after{outline:4px solid #fff}
+.desk .tag{position:absolute;bottom:0;padding:.35em .55em;background:var(--k);color:#fff;font:400 clamp(20px,2.2vw,36px)/1 "Gasoek One",Impact,"Arial Black",sans-serif;text-transform:uppercase;pointer-events:none}
+.desk .tag.l{left:0}.desk .tag.r{right:0;background:var(--lime);color:var(--k)}
+
+.desk .console{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(270px,.8fr);min-height:272px}
+.desk .console>div{padding:22px clamp(16px,1.8vw,30px)}
+.desk .c-wheel{display:grid;place-items:center;background:var(--k)}
+.desk .wheel{position:relative;width:212px;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;background:radial-gradient(closest-side,var(--k) 0 18%,#120e0bcc 60%,#120e0b99 83%,transparent 84%),conic-gradient(from 90deg,#ff3b30,#ff2fd0,#3a4bff,#22d3ee,#2fe04a,#ffe01a,#ff3b30)}
+.desk .wheel:active{cursor:grabbing}
+.desk .wheel::before,.desk .wheel::after{content:"";position:absolute;background:#ffffff40;pointer-events:none}
+.desk .wheel::before{left:50%;top:12%;bottom:12%;width:1px}.desk .wheel::after{top:50%;left:12%;right:12%;height:1px}
+.desk .wheel i{position:absolute;z-index:1;width:30px;height:30px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--k);pointer-events:none}
+.desk .wheel:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:none}
+.desk .c-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center;background:var(--lime);color:var(--k)}
+.desk .dial{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;font-size:16px;font-weight:700;line-height:1.2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.desk .dial:active{cursor:grabbing}
+.desk .dial i{position:relative;width:min(100%,146px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--k) 77%,transparent 78% 85%,#0000 86%),conic-gradient(from 225deg,var(--blue) calc(var(--p,50)*2.7deg),#120e0b33 0 270deg,transparent 0)}
+.desk .dial i::before{content:"";position:absolute;inset:11.5%;border-radius:50%;background:linear-gradient(var(--lime),var(--lime)) 50% 5%/7px 17% no-repeat;rotate:calc(var(--p,50)*2.7deg - 135deg)}
+.desk .dial b{position:absolute;left:0;right:0;top:0;aspect-ratio:1;max-height:146px;display:grid;place-items:center;margin:auto;color:#fff;font-size:18px;pointer-events:none}
+.desk .dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
+.desk .dial:has(:focus-visible) i{outline:4px solid var(--k);outline-offset:3px}
+.desk .c-scope{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;background:var(--k)}
+.desk .scope{width:100%;height:100%;min-height:110px;max-height:190px;align-self:center;image-rendering:pixelated}
+.desk .c-scope p{font-size:14px;line-height:1.35;color:#d2cec8}
+.desk .c-score{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;color:var(--k);transition:background .3s,color .3s}
+.desk output{display:block;white-space:nowrap;font:400 clamp(56px,5.6vw,92px)/.8 "Gasoek One",Impact,"Arial Black",sans-serif;letter-spacing:-.02em}
+.desk .msg{min-height:1.35em;font-size:17px;font-weight:700;line-height:1.35}
+.desk .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.desk .acts button{min-height:48px;padding:0 6px;border-radius:4px;background:#e9e8e3;color:var(--k);font-weight:700}
+.desk .acts [data-do=show]{background:var(--k);color:#fff}
+.desk .acts button:hover{background:var(--lime);color:var(--k)}
+.desk.won .c-score{background:var(--blue);color:var(--lime)}
 .pace{padding:clamp(48px,7vw,110px) var(--pad);font-weight:900;text-transform:uppercase;line-height:.92}
 .pace .slow{font-size:clamp(34px,7.4vw,124px);letter-spacing:.05em}
 .pace .fast{margin-top:.35em;font-size:clamp(34px,7.4vw,124px);letter-spacing:-.035em;color:var(--blue)}
@@ -111,7 +160,7 @@ nav .hire{background:var(--blue);color:#fff}
 .contact{background:var(--lime);}
 .contact .head .row:nth-child(2){color:var(--blue)}
 #links{display:flex;flex-wrap:wrap;}
-#links a{flex:1 0 auto;max-width:100%;padding:.42em var(--pad);background:var(--k);color:#fff;font-size:clamp(25px,5.6vw,92px);line-height:1.05;font-weight:900;text-decoration:none;}
+#links a{flex:1 0 auto;max-width:100%;padding:.42em var(--pad);background:var(--k);color:#fff;font-size:clamp(min(25px,6.6vw),5.6vw,92px);line-height:1.05;font-weight:900;text-decoration:none;}
 #links a:hover{background:var(--blue)}
 footer{display:flex;justify-content:space-between;gap:20px;padding:18px var(--pad);font-weight:800;text-transform:uppercase}
 
@@ -127,6 +176,12 @@ dialog button{min-height:46px;padding:0 18px;background:var(--lime);color:var(--
 dialog button:hover{background:#fff}
 
 @media(max-width:1100px){
+ .desk .top{grid-template-columns:minmax(0,1fr)}
+ .desk .stage{position:sticky;top:56px;z-index:2;height:auto;aspect-ratio:16/9;max-height:48svh;width:100%}
+ .desk .console{grid-template-columns:auto minmax(0,1fr)}
+ .desk .c-score{grid-area:1/2}
+ .desk .c-dials,.desk .c-scope{grid-column:1/-1}
+ .desk .scope{height:130px}
  .bar{grid-template-columns:minmax(0,1fr)}
  .bar h3{padding-top:.6em}
  .bar p{padding:16px var(--pad) 26px;align-self:start;line-height:1.4}
@@ -146,7 +201,46 @@ dialog button:hover{background:#fff}
  .head .row{--h:25vw}
  .about{grid-template-columns:minmax(0,1fr)}
  .srv li{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:22px}
+ .desk .clips{grid-template-columns:repeat(4,1fr)}
+ /* Semua ukuran mengikuti tinggi layar (--u = 1%), supaya video dan kontrol muat sekaligus */
+ .desk{--u:calc((100svh - 56px)/100)}
+ .desk .stage{aspect-ratio:auto;height:clamp(140px,calc(var(--u)*30),56.25vw);max-height:none}
+ .desk .tag{font-size:15px}
+ .desk .split{width:3px;margin-left:-1.5px}
+ .desk .split::after{width:40px;height:40px;background:var(--lime) linear-gradient(90deg,transparent 13px,var(--k) 13px 16px,transparent 16px 24px,var(--k) 24px 27px,transparent 27px)}
+ .desk .console{min-height:0}
+ .desk .console>div{padding:10px 12px}
+ .desk .wheel{width:clamp(112px,min(calc(var(--u)*24),38vw),170px)}
+ .desk .wheel i{width:26px;height:26px;box-shadow:0 0 0 4px var(--k)}
+ .desk .dial{--d:clamp(60px,min(calc(var(--u)*13.5),27vw),108px);gap:5px;font-size:14px}
+ .desk .dial i{width:var(--d)}.desk .dial b{max-height:var(--d);font-size:clamp(13px,calc(var(--u)*2.4),17px)}
+ .desk .dial i::before{background-size:5px 17%}
+ .desk .c-scope{gap:6px}
+ .desk .scope{height:clamp(44px,calc(var(--u)*11.5),120px);min-height:0}
+ .desk .c-scope p{font-size:13px;line-height:1.3}
+ .desk .c-score{gap:6px}
+ .desk output{font-size:clamp(36px,min(calc(var(--u)*8),14vw),54px)}
+ .desk .msg{min-height:0;font-size:14px;line-height:1.25}
+ .desk .acts{grid-template-columns:1.25fr 1fr;gap:6px}.desk .acts button{min-height:44px;padding:0;font-size:14px;white-space:nowrap}
 }
+@media(max-width:1100px) and (max-height:500px){
+ .desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+ .desk .top{grid-column:1/-1}
+ .desk .stage{height:calc(100svh - 56px);max-height:none;aspect-ratio:auto;align-self:start}
+ .desk .console{min-height:0}
+ .desk .console>div{padding:8px 14px}
+ .desk .wheel{width:clamp(104px,calc((100svh - 56px)*.36),150px)}
+ .desk output{font-size:40px}.desk .msg{font-size:14px;line-height:1.25}
+ .desk .c-score{gap:4px}.desk .acts button{min-height:40px;font-size:14px;white-space:nowrap}
+ .desk .dial{gap:4px;font-size:14px}
+ .desk .dial i{width:clamp(56px,calc((100svh - 56px)*.2),84px)}.desk .dial b{max-height:clamp(56px,calc((100svh - 56px)*.2),84px);font-size:14px}
+ .desk .c-scope{gap:4px}.desk .scope{height:clamp(38px,calc((100svh - 56px)*.14),70px);min-height:0}
+ .desk .c-scope p{font-size:13px;line-height:1.2}
+ .desk .tag{font-size:16px}
+}
+@media(max-width:1100px) and (max-height:350px){.desk .c-scope p{display:none}
+}
+@media(max-width:350px){nav{font-size:15px;white-space:nowrap}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
 </head>
@@ -177,6 +271,22 @@ dialog button:hover{background:#fff}
 <section class="grade" id="grading">
   <div class="head"><h2 class="st" data-aria="grading"><span class="row" data-row="grading.line1"></span><span class="row" data-row="grading.line2"></span></h2><p data-f="grading.sub"></p></div>
   <div class="grid" id="grade"></div>
+  <div class="desk" id="desk">
+    <div class="top"><div><h3 data-f="grading.desk.title"></h3><p data-f="grading.desk.sub"></p><p class="fine">Flat version recreated from the finished clip.</p></div><div class="clips"></div></div>
+    <div class="stage"><video muted loop playsinline preload="none"></video><canvas class="view" aria-hidden="true"></canvas>
+      <span class="tag l">You</span><span class="tag r" data-who></span>
+      <div class="split"><input type="range" min="0" max="100" value="50" aria-label="Compare your grade with the final grade"></div></div>
+    <div class="console">
+      <div class="c-wheel"><div class="wheel" tabindex="0" role="group" aria-label="Color balance. Use the arrow keys to shift the color."><i></i></div></div>
+      <div class="c-dials">
+        <label class="dial"><i></i><b></b><input type="range" data-g="e" min="-.3" max=".3" step=".005">Exposure</label>
+        <label class="dial"><i></i><b></b><input type="range" data-g="k" min="0" max="2" step=".01">Contrast</label>
+        <label class="dial"><i></i><b></b><input type="range" data-g="s" min="-1" max="3" step=".01">Saturation</label>
+      </div>
+      <div class="c-scope"><canvas class="scope" width="300" height="100" aria-hidden="true"></canvas><p>Line your color up with the gray.</p></div>
+      <div class="c-score"><div><output>0%</output></div><p class="msg"></p><div class="acts"><button data-do="show">Show me</button><button data-do="reset">Reset</button></div></div>
+    </div>
+  </div>
 </section>
 
 <section id="about">
@@ -199,11 +309,14 @@ dialog button:hover{background:#fff}
 </dialog>
 
 <script>document.write('<script src="content.js?'+Math.floor(Date.now()/6e4)+'"><\/script>')</script>
+<script src="desk.js"></script>
 <script>
 {
 // Semua isi website ada di content.js. Paling gampang diubah lewat dashboard di /admin.
 let C = window.CONTENT;
+const DESK = {on:false, title:"Grade it yourself", sub:"The left side is flat footage. Use the controls to match the finished grade on the right.", videos:[]};
 if (/[?&]preview/.test(location.search) && parent !== window) try { C = parent.getDraft() || C; } catch {}
+C.grading.desk = {...DESK, ...C.grading.desk};
 const CLIENTS = C.clients.filter(c => c.videos.length);
 const REEL = C.reel.map(id => CLIENTS.find(c => c.id === id)).filter(Boolean);
 const TICK = C.services.map(s => s.title);
@@ -239,6 +352,13 @@ $("clients").innerHTML = CLIENTS.map(c => {
 order.grade = C.grading.videos;
 $("grade").innerHTML = order.grade.map((v,i) => tile("grade", v, `color grading clip ${i+1}`)).join("");
 if (!order.grade.length) { $("grading").remove(); document.querySelector('nav [href="#grading"]').remove(); }
+
+{
+  const all = C.grading.videos, own = C.grading.desk.videos.filter(v => all.includes(v)), who = C.name.split(" ")[0];
+  document.querySelector("[data-who]").textContent = who;
+  if (C.grading.desk.on && all.length) gradingDesk($("desk"), {videos:(own.length ? own : all).slice(0,4), who, still});
+  else $("desk").remove();
+}
 
 document.querySelectorAll("[data-name]").forEach(e => { e.textContent = C.name; });
 const K = C.contact;

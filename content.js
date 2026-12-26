@@ -5,7 +5,7 @@ window.CONTENT = {
  "photo":"assets/foto-cutout.webp",
  "hero":{"line1":"Video","line2":"Editor","sub":"Cut, captioned and color graded. Vertical video, built frame by frame.","button":"Watch"},
  "work":{"line1":"Selected","line2":"Work","sub":"Ten clients, mostly vertical. Tap any frame to play the full video."},
- "grading":{"line1":"Color","line2":"Grading","sub":"Graded clips made for Ettore Gelato carousels.","videos":["grade-01","grade-02","grade-03","grade-04","grade-05","grade-06"]},
+ "grading":{"line1":"Color","line2":"Grading","sub":"Graded clips made for Ettore Gelato carousels.","desk":{"on":true,"title":"Grade it yourself","sub":"The left side is flat footage. Use the controls to match the finished grade on the right.","videos":["grade-05","grade-03","grade-04","grade-06"]},"videos":["grade-01","grade-02","grade-03","grade-04","grade-05","grade-06"]},
  "about":{"slow":"Hold the shot. Let it breathe.","fast":"Cut on action. Trim every dead frame.","bio":"I'm Kevin, a video editor working mostly in vertical, short-form video: close-up food reels, chef-led stories, street-style interviews and doctors explaining treatment on camera. Each client has its own pace, type and color, and I edit to fit that."},
  "services":[
   {"title":"Reels","text":"Vertical edits for restaurants, food and lifestyle brands."},
