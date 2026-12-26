@@ -161,6 +161,8 @@ window.gradingDesk = (root, {videos, who, still}) => {
   $(".clips").innerHTML = videos.map((v,n) => `<button data-clip="${n}" aria-label="Clip ${n+1}"><img src="assets/thumbs/${v}.jpg" alt="" loading="lazy"></button>`).join("");
   $(".clips").onclick = e => { const b = e.target.closest("[data-clip]"); if (b && +b.dataset.clip !== i) load(+b.dataset.clip); };
 
+  // Kalau pengunjung sudah menekan sesuatu sebelum klip dimuat, muat dulu supaya pengaturannya tidak ter-reset
+  ["pointerdown","keydown","click"].forEach(t => root.addEventListener(t, () => { if (!video.src) load(0); }, true));
   video.addEventListener("loadeddata", sync);
   poster.onload = sync;
   let tick = 0; const loop = () => { if (!near) return; if (!video.paused) { draw(); if (!(++tick % 5)) scopes(); } requestAnimationFrame(loop); };

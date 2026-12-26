@@ -91,55 +91,67 @@ nav .hire{background:var(--blue);color:#fff}
 .grade .grid{grid-template-columns:repeat(3,1fr)}
 .grade .tile{aspect-ratio:16/9}
 
-.desk{background:var(--blue);color:#fff}
-.desk .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding:clamp(48px,6vw,96px) var(--pad) clamp(24px,2.6vw,40px)}
-.desk h3{font:400 clamp(34px,6.2vw,108px)/.9 "Gasoek One",Impact,"Arial Black",sans-serif;text-transform:uppercase;color:var(--lime)}
+.desk{padding:0 max(var(--pad),calc(50% - 560px)) clamp(32px,5vw,88px);background:var(--blue);color:#fff}
+/* Tekstur pop art di latar biru. Lapisan sendiri di belakang, supaya video yang menempel saat scroll tetap jalan */
+.desk{position:relative;isolation:isolate}
+.pop{position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.pop::before,.pop::after{content:"";position:absolute;z-index:-1;width:clamp(260px,44vw,720px);aspect-ratio:1;background:url(assets/pop-dots.svg) 0 0/100% 100% no-repeat}
+.pop::before{top:0;right:0}
+.pop::after{bottom:0;left:0;rotate:180deg}
+.pop svg{position:absolute;fill:none;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.pop .p1{top:clamp(44px,5vw,84px);right:max(calc(50% - 540px),7vw);width:clamp(74px,12vw,190px);stroke:var(--lime);stroke-width:9;rotate:-8deg}
+.pop .p2{top:34%;left:-70px;width:190px;stroke:#1535cf;stroke-width:26}
+.pop .p3{top:52%;right:clamp(14px,3.4vw,70px);width:54px;stroke:#fff;stroke-width:9;rotate:14deg}
+.pop .p4{top:74%;right:-34px;width:150px;stroke:#1535cf;stroke-width:14;rotate:90deg}
+.pop .p5{top:64%;left:clamp(12px,3vw,60px);width:58px;fill:var(--lime);rotate:-18deg}
+.desk .top{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 48px;align-items:end;padding:clamp(48px,6vw,96px) 0 clamp(22px,2.2vw,32px)}
+.desk h3{font:400 clamp(34px,4.6vw,72px)/.92 "Gasoek One",Impact,"Arial Black",sans-serif;text-transform:uppercase;color:var(--lime)}
 .desk .top p{max-width:44em;margin-top:18px;font-size:clamp(17px,1.4vw,21px);line-height:1.4;font-weight:600}
 .desk .top .fine{margin-top:8px;font-size:15px;font-weight:400}
-.desk .clips{display:grid;grid-template-columns:repeat(4,clamp(76px,8vw,128px));gap:8px}
+.desk .clips{display:grid;grid-template-columns:repeat(4,clamp(76px,6.4vw,96px));gap:8px}
 .desk .clips button{aspect-ratio:4/3;border-radius:4px;overflow:hidden;transition:translate .25s cubic-bezier(.8,0,.1,1)}
 .desk .clips button:hover{translate:0 -4px}
 .desk .clips [aria-pressed=true]{box-shadow:0 0 0 4px var(--lime)}
 .desk .clips img{width:100%;height:100%;object-fit:cover}
 
-.desk .stage{--cut:50%;position:relative;height:clamp(320px,calc(100svh - 56px - 272px),56.25vw);overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;background:var(--k)}
+.desk .stage{--cut:50%;position:relative;height:clamp(280px,calc(100svh - 56px - 248px - 72px),600px);overflow:hidden;cursor:ew-resize;touch-action:pan-y;user-select:none;-webkit-user-select:none;border-radius:8px 8px 0 0;background:var(--k)}
 .desk .stage video,.desk .view{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0}
 .desk .ready .view{opacity:1}
 .desk .split{position:absolute;inset:0 auto 0 var(--cut);width:4px;margin-left:-2px;background:var(--lime);pointer-events:none}
 .desk .split::after{content:"";position:absolute;left:50%;top:50%;width:52px;height:52px;translate:-50% -50%;border-radius:4px;background:var(--lime) linear-gradient(90deg,transparent 18px,var(--k) 18px 22px,transparent 22px 30px,var(--k) 30px 34px,transparent 34px)}
 .desk .split input{position:absolute;inset:0;opacity:0;width:100%;margin:0}
 .desk .split:has(:focus-visible)::after{outline:4px solid #fff}
-.desk .tag{position:absolute;bottom:0;padding:.35em .55em;background:var(--k);color:#fff;font:400 clamp(20px,2.2vw,36px)/1 "Gasoek One",Impact,"Arial Black",sans-serif;text-transform:uppercase;pointer-events:none}
+.desk .tag{position:absolute;bottom:0;padding:.35em .55em;background:var(--k);color:#fff;font:400 22px/1 "Gasoek One",Impact,"Arial Black",sans-serif;text-transform:uppercase;pointer-events:none}
 .desk .tag.l{left:0}.desk .tag.r{right:0;background:var(--lime);color:var(--k)}
 
-.desk .console{display:grid;grid-template-columns:auto minmax(0,1.5fr) minmax(0,1fr) minmax(270px,.8fr);min-height:272px}
-.desk .console>div{padding:22px clamp(16px,1.8vw,30px)}
+.desk .console{display:grid;grid-template-columns:auto minmax(0,1.55fr) minmax(0,1fr) 236px;min-height:248px;border-radius:0 0 8px 8px;overflow:hidden}
+.desk .console>div{padding:24px}
 .desk .c-wheel{display:grid;place-items:center;background:var(--k)}
-.desk .wheel{position:relative;width:212px;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;background:radial-gradient(closest-side,var(--k) 0 18%,#120e0bcc 60%,#120e0b99 83%,transparent 84%),conic-gradient(from 90deg,#ff3b30,#ff2fd0,#3a4bff,#22d3ee,#2fe04a,#ffe01a,#ff3b30)}
+.desk .wheel{position:relative;width:184px;aspect-ratio:1;border-radius:50%;cursor:grab;touch-action:none;background:radial-gradient(closest-side,var(--k) 0 18%,#120e0bcc 60%,#120e0b99 83%,transparent 84%),conic-gradient(from 90deg,#ff3b30,#ff2fd0,#3a4bff,#22d3ee,#2fe04a,#ffe01a,#ff3b30)}
 .desk .wheel:active{cursor:grabbing}
 .desk .wheel::before,.desk .wheel::after{content:"";position:absolute;background:#ffffff40;pointer-events:none}
 .desk .wheel::before{left:50%;top:12%;bottom:12%;width:1px}.desk .wheel::after{top:50%;left:12%;right:12%;height:1px}
 .desk .wheel i{position:absolute;z-index:1;width:30px;height:30px;translate:-50% -50%;border-radius:50%;background:#fff;box-shadow:0 0 0 5px var(--k);pointer-events:none}
 .desk .wheel:focus-visible{outline:4px solid #fff;outline-offset:3px;box-shadow:none}
-.desk .c-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;align-items:center;background:var(--lime);color:var(--k)}
+.desk .c-dials{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px;align-items:center;background:var(--lime);color:var(--k)}
 .desk .dial{position:relative;display:grid;justify-items:center;gap:8px;text-align:center;font-size:16px;font-weight:700;line-height:1.2;cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .desk .dial:active{cursor:grabbing}
-.desk .dial i{position:relative;width:min(100%,146px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--k) 77%,transparent 78% 85%,#0000 86%),conic-gradient(from 225deg,var(--blue) calc(var(--p,50)*2.7deg),#120e0b33 0 270deg,transparent 0)}
+.desk .dial i{position:relative;width:min(100%,112px);aspect-ratio:1;border-radius:50%;background:radial-gradient(closest-side,var(--k) 77%,transparent 78% 85%,#0000 86%),conic-gradient(from 225deg,var(--blue) calc(var(--p,50)*2.7deg),#120e0b33 0 270deg,transparent 0)}
 .desk .dial i::before{content:"";position:absolute;inset:11.5%;border-radius:50%;background:linear-gradient(var(--lime),var(--lime)) 50% 5%/7px 17% no-repeat;rotate:calc(var(--p,50)*2.7deg - 135deg)}
-.desk .dial b{position:absolute;left:0;right:0;top:0;aspect-ratio:1;max-height:146px;display:grid;place-items:center;margin:auto;color:#fff;font-size:18px;pointer-events:none}
+.desk .dial b{position:absolute;left:0;right:0;top:0;aspect-ratio:1;max-height:112px;display:grid;place-items:center;margin:auto;color:#fff;font-size:18px;pointer-events:none}
 .desk .dial input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;pointer-events:none}
 .desk .dial:has(:focus-visible) i{outline:4px solid var(--k);outline-offset:3px}
 .desk .c-scope{display:grid;grid-template-rows:minmax(0,1fr) auto;gap:12px;background:var(--k)}
 .desk .scope{width:100%;height:100%;min-height:110px;max-height:190px;align-self:center;image-rendering:pixelated}
 .desk .c-scope p{font-size:14px;line-height:1.35;color:#d2cec8}
 .desk .c-score{display:flex;flex-direction:column;justify-content:space-between;gap:10px;background:#fff;color:var(--k);transition:background .3s,color .3s}
-.desk output{display:block;white-space:nowrap;font:400 clamp(56px,5.6vw,92px)/.8 "Gasoek One",Impact,"Arial Black",sans-serif;letter-spacing:-.02em}
+.desk output{display:block;white-space:nowrap;font:400 62px/.8 "Gasoek One",Impact,"Arial Black",sans-serif;letter-spacing:-.02em}
 .desk .msg{min-height:1.35em;font-size:17px;font-weight:700;line-height:1.35}
 .desk .acts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .desk .acts button{min-height:48px;padding:0 6px;border-radius:4px;background:#e9e8e3;color:var(--k);font-weight:700}
 .desk .acts [data-do=show]{background:var(--k);color:#fff}
 .desk .acts button:hover{background:var(--lime);color:var(--k)}
-.desk.won .c-score{background:var(--blue);color:var(--lime)}
+.desk.won .c-score{color:var(--blue)}
 .pace{padding:clamp(48px,7vw,110px) var(--pad);font-weight:900;text-transform:uppercase;line-height:.92}
 .pace .slow{font-size:clamp(34px,7.4vw,124px);letter-spacing:.05em}
 .pace .fast{margin-top:.35em;font-size:clamp(34px,7.4vw,124px);letter-spacing:-.035em;color:var(--blue)}
@@ -219,10 +231,11 @@ dialog button:hover{background:#fff}
  .desk .scope{height:clamp(44px,calc(var(--u)*11.5),120px);min-height:0}
  .desk .c-scope p{font-size:13px;line-height:1.3}
  .desk .c-score{gap:6px}
- .desk output{font-size:clamp(36px,min(calc(var(--u)*8),14vw),54px)}
+ .desk output{font-size:clamp(36px,min(calc(var(--u)*8),12vw),54px)}
  .desk .msg{min-height:0;font-size:14px;line-height:1.25}
  .desk .acts{grid-template-columns:1.25fr 1fr;gap:6px}.desk .acts button{min-height:44px;padding:0;font-size:14px;white-space:nowrap}
 }
+@media(max-width:1100px){.pop .p2,.pop .p3,.pop .p4,.pop .p5{display:none}}
 @media(max-width:1100px) and (max-height:500px){
  .desk{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
  .desk .top{grid-column:1/-1}
@@ -272,6 +285,13 @@ dialog button:hover{background:#fff}
   <div class="head"><h2 class="st" data-aria="grading"><span class="row" data-row="grading.line1"></span><span class="row" data-row="grading.line2"></span></h2><p data-f="grading.sub"></p></div>
   <div class="grid" id="grade"></div>
   <div class="desk" id="desk">
+    <div class="pop" aria-hidden="true">
+      <svg class="p1" viewBox="0 0 190 40"><path d="M5 20q15-30 30 0t30 0 30 0 30 0 30 0 30 0"/></svg>
+      <svg class="p2" viewBox="0 0 190 190"><circle cx="95" cy="95" r="80"/></svg>
+      <svg class="p3" viewBox="0 0 54 54"><path d="M27 5v44M5 27h44"/></svg>
+      <svg class="p4" viewBox="0 0 150 40"><path d="m5 34 20-28 20 28L65 6l20 28 20-28 20 28 20-28"/></svg>
+      <svg class="p5" viewBox="0 0 58 54"><path d="m29 2 27 50H2z"/></svg>
+    </div>
     <div class="top"><div><h3 data-f="grading.desk.title"></h3><p data-f="grading.desk.sub"></p><p class="fine">Flat version recreated from the finished clip.</p></div><div class="clips"></div></div>
     <div class="stage"><video muted loop playsinline preload="none"></video><canvas class="view" aria-hidden="true"></canvas>
       <span class="tag l">You</span><span class="tag r" data-who></span>
