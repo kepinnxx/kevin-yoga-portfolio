@@ -57,13 +57,14 @@ nav .hire{background:var(--blue);color:#fff}
 
 .head{padding:clamp(48px,7vw,110px) var(--pad) var(--pad)}
 .head .row{--h:clamp(76px,17vw,290px);margin-bottom:var(--pad)}
-.head p{font-size:clamp(19px,2.2vw,32px);font-weight:700;line-height:1.15}
+.head p{max-width:34em;margin-top:clamp(32px,4.6vw,84px);font-size:clamp(19px,2.2vw,32px);font-weight:700;line-height:1.3}
+.head:has(p){padding-bottom:clamp(36px,4.6vw,80px)}
 
 .client{}
 .bar{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,25em);align-items:stretch}
 .bar h3{padding:.12em var(--pad) .1em;font-size:clamp(32px,5.8vw,104px);line-height:.84;font-weight:900;text-transform:uppercase;transition:letter-spacing .35s cubic-bezier(.8,0,.1,1);align-self:center}
 .bar p{align-self:center;padding:16px 24px;font-size:18px;line-height:1.3}
-.bar b{display:block;font-weight:900;text-transform:uppercase}
+.bar b{display:block;margin-bottom:6px;font-weight:900;text-transform:uppercase}
 .client:nth-child(3n+2) .bar{background:var(--lime)}
 .client:nth-child(3n) .bar{background:var(--blue);color:#fff}
 
@@ -125,7 +126,8 @@ dialog button:hover{background:#fff}
 
 @media(max-width:1100px){
  .bar{grid-template-columns:minmax(0,1fr)}
- .bar p{grid-column:1/-1;grid-row:2;padding:0 var(--pad) 16px;align-self:start}
+ .bar h3{padding-top:.6em}
+ .bar p{padding:16px var(--pad) 26px;align-self:start;line-height:1.4}
 
 }
 @media(max-width:640px){
@@ -141,7 +143,7 @@ dialog button:hover{background:#fff}
  .land .lane .tile{flex-basis:86%}
  .head .row{--h:25vw}
  .about{grid-template-columns:minmax(0,1fr)}
- .srv li{grid-template-columns:minmax(0,1fr)}
+ .srv li{grid-template-columns:minmax(0,1fr);gap:14px;padding-block:22px}
 }
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important;animation:none!important}}
 </style>
